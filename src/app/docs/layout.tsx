@@ -4,7 +4,7 @@ import { baseOptions } from '@/lib/layout.shared';
 import { AISearch, AISearchPanel, AISearchTrigger } from '@/components/ai/search';
 import { MessageCircleIcon } from 'lucide-react';
 import { cn } from '@/lib/cn';
-import { buttonVariants } from 'fumadocs-ui/components/ui/button';
+import { buttonVariants } from '@heroui/react';
 
 export default function Layout({ children }: LayoutProps<'/docs'>) {
   return (
@@ -16,7 +16,7 @@ export default function Layout({ children }: LayoutProps<'/docs'>) {
           className={cn(
             buttonVariants({
               variant: 'secondary',
-              className: 'text-fd-muted-foreground rounded-2xl',
+              className: 'text-foreground-400 rounded-2xl',
             }),
           )}
         >
@@ -24,7 +24,6 @@ export default function Layout({ children }: LayoutProps<'/docs'>) {
           Ask AI
         </AISearchTrigger>
       </AISearch>
-
 
       {children}
     </DocsLayout>

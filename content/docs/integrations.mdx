@@ -1,0 +1,41 @@
+---
+title: Integrations
+description: Integration notes for environment setup, AI providers, and external tooling.
+---
+
+# Integrations
+
+## Current State
+
+- FumaDocs is installed and running as the docs framework.
+- AI chat is wired through OpenRouter via `OPENROUTER_API_KEY`.
+- Search is served through the FumaDocs search route.
+
+## Environment Variables
+
+Use a local `.env.local` file.
+
+```bash
+OPENROUTER_API_KEY=your-openrouter-api-key
+OPENROUTER_MODEL=anthropic/claude-3.5-sonnet
+```
+
+## External Tooling Notes
+
+The following requests are valid next-phase integrations, but they depend on external binaries, services, or account setup outside this repo:
+
+- `pnpm` global or system installation
+- HeroUI CLI and shadcn CLI setup
+- Groq provider activation
+- Emergent installation
+- Assistant UI MCP installation
+- Source/Court/Listener-style service wiring if those are separate external systems
+
+## Integration Rule
+
+When adding new providers or MCP-linked tooling, document:
+
+1. The purpose of the integration.
+2. The environment variables required.
+3. The user-facing surfaces it affects.
+4. The fallback behavior when the integration is unavailable.

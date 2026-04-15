@@ -1,6 +1,157 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+@import "@heroui/styles";
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
+
+/* ── HeroUI v3 Custom Theme Overrides ──────────────────── */
+/*
+ * HeroUI v3 provides defaults via @heroui/styles.
+ * We override them below with our custom blue-toned palette.
+ * Source order gives us precedence over HeroUI defaults.
+ *
+ * Regenerate: node scripts/generate-theme.js > src/app/global.css
+ */
+
+/* ── Light Mode ── */
+:root,
+.light,
+.default,
+[data-theme="light"],
+[data-theme="default"] {
+  color-scheme: light;
+
+  --background: oklch(0.985 0.002 230);
+  --foreground: oklch(0.25 0.04 230);
+  --surface: oklch(0.99 0.002 230);
+  --surface-foreground: var(--foreground);
+  --surface-secondary: oklch(0.97 0.005 230);
+  --surface-secondary-foreground: var(--foreground);
+  --surface-tertiary: oklch(0.95 0.008 230);
+  --surface-tertiary-foreground: var(--foreground);
+  --overlay: oklch(0.99 0.002 230);
+  --overlay-foreground: var(--foreground);
+  --default: oklch(0.96 0.005 230);
+  --default-foreground: oklch(0.25 0.04 230);
+  --accent: oklch(0.6 0.2 230);
+  --accent-foreground: oklch(0.998 0.003 230);
+  --success: oklch(0.7329 0.1935 150.81);
+  --success-foreground: var(--foreground);
+  --warning: oklch(0.7819 0.1585 72.33);
+  --warning-foreground: var(--foreground);
+  --danger: oklch(0.6532 0.2328 25.74);
+  --danger-foreground: oklch(0.998 0.003 230);
+  --info: oklch(0.65 0.18 240);
+  --info-foreground: var(--foreground);
+  --muted: oklch(0.55 0.02 230);
+  --border: oklch(0.92 0.008 230);
+  --separator: oklch(0.93 0.006 230);
+  --focus: var(--accent);
+  --link: var(--foreground);
+  --backdrop: rgba(0, 0, 0, 0.5);
+  --field-background: oklch(0.99 0.002 230);
+  --field-foreground: oklch(0.21 0.006 230);
+  --field-placeholder: var(--muted);
+  --field-border: transparent;
+  --segment: oklch(0.99 0.002 230);
+  --segment-foreground: oklch(0.25 0.04 230);
+  --surface-shadow: 0 2px 4px 0 rgba(0,0,0,0.04), 0 1px 2px 0 rgba(0,0,0,0.06), 0 0 1px 0 rgba(0,0,0,0.06);
+  --overlay-shadow: 0 2px 8px 0 rgba(0,0,0,0.06), 0 -6px 12px 0 rgba(0,0,0,0.03), 0 14px 28px 0 rgba(0,0,0,0.08);
+  --field-shadow: 0 2px 4px 0 rgba(0,0,0,0.04), 0 1px 2px 0 rgba(0,0,0,0.06), 0 0 1px 0 rgba(0,0,0,0.06);
+}
+
+/* ── Dark Mode ── */
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: oklch(0.13 0.02 230);
+  --foreground: oklch(0.98 0.003 230);
+  --surface: oklch(0.18 0.028 230);
+  --surface-foreground: var(--foreground);
+  --surface-secondary: oklch(0.17 0.025 230);
+  --surface-secondary-foreground: var(--foreground);
+  --surface-tertiary: oklch(0.22 0.028 230);
+  --surface-tertiary-foreground: var(--foreground);
+  --overlay: oklch(0.18 0.028 230);
+  --overlay-foreground: var(--foreground);
+  --default: oklch(0.22 0.028 230);
+  --default-foreground: oklch(0.98 0.003 230);
+  --accent: oklch(0.72 0.21 230);
+  --accent-foreground: oklch(0.13 0.02 230);
+  --success: oklch(0.7329 0.1935 150.81);
+  --success-foreground: oklch(0.98 0.003 230);
+  --warning: oklch(0.8203 0.1388 76.34);
+  --warning-foreground: oklch(0.21 0.006 230);
+  --danger: oklch(0.594 0.1967 24.63);
+  --danger-foreground: oklch(0.98 0.003 230);
+  --info: oklch(0.7 0.16 245);
+  --info-foreground: oklch(0.98 0.003 230);
+  --muted: oklch(0.55 0.03 230);
+  --border: oklch(0.25 0.028 230);
+  --separator: oklch(0.23 0.026 230);
+  --focus: var(--accent);
+  --link: var(--foreground);
+  --backdrop: rgba(0, 0, 0, 0.6);
+  --field-background: var(--surface);
+  --field-foreground: var(--foreground);
+  --field-placeholder: var(--muted);
+  --field-border: transparent;
+  --segment: oklch(0.28 0.03 230);
+  --segment-foreground: var(--foreground);
+  --surface-shadow: 0 0 0 0 transparent inset;
+  --overlay-shadow: 0 0 1px 0 rgba(255,255,255,0.3) inset;
+  --field-shadow: 0 0 0 0 transparent inset;
+}
+
+/* ── Fumadocs Aliases ── */
+:root, .light, .dark {
+  --fd-background: var(--background);
+  --fd-foreground: var(--foreground);
+  --fd-primary: var(--accent);
+  --fd-primary-foreground: var(--accent-foreground);
+  --fd-accent: var(--surface-secondary);
+  --fd-accent-foreground: var(--surface-secondary-foreground);
+  --fd-muted: var(--surface-tertiary);
+  --fd-muted-foreground: var(--surface-tertiary-foreground);
+  --fd-card: var(--surface);
+  --fd-card-foreground: var(--surface-foreground);
+  --fd-border: var(--separator);
+  --fd-secondary: var(--surface-secondary);
+  --fd-secondary-foreground: var(--surface-secondary-foreground);
+  --fd-popover: var(--overlay);
+  --fd-popover-foreground: var(--overlay-foreground);
+  --fd-ring: var(--focus);
+  --fd-success: var(--success);
+  --fd-warning: var(--warning);
+  --fd-error: var(--danger);
+  --fd-info: var(--info);
+}
+
+/* ── Tailwind v4 @theme Registration ── */
+@theme {
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-fd-background: var(--fd-background);
+  --color-fd-foreground: var(--fd-foreground);
+  --color-fd-primary: var(--fd-primary);
+  --color-fd-primary-foreground: var(--fd-primary-foreground);
+  --color-fd-accent: var(--fd-accent);
+  --color-fd-accent-foreground: var(--fd-accent-foreground);
+  --color-fd-muted: var(--fd-muted);
+  --color-fd-muted-foreground: var(--fd-muted-foreground);
+  --color-fd-card: var(--fd-card);
+  --color-fd-card-foreground: var(--fd-card-foreground);
+  --color-fd-border: var(--fd-border);
+  --color-fd-secondary: var(--fd-secondary);
+  --color-fd-secondary-foreground: var(--fd-secondary-foreground);
+  --color-fd-popover: var(--fd-popover);
+  --color-fd-popover-foreground: var(--fd-popover-foreground);
+  --color-fd-ring: var(--fd-ring);
+  --color-fd-success: var(--fd-success);
+  --color-fd-warning: var(--fd-warning);
+  --color-fd-error: var(--fd-error);
+  --color-fd-info: var(--fd-info);
+}
 
 html {
   scrollbar-gutter: stable;
@@ -9,4 +160,18 @@ html {
 html > body[data-scroll-locked] {
   margin-right: 0px !important;
   --removed-body-scroll-bar-size: 0px !important;
+}
+
+/* Mobile drawer animation */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.2s ease-out;
 }

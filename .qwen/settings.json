@@ -1,0 +1,28 @@
+{
+  "mcpServers": {
+    "heroui-t-hash06": {
+      "command": "npx",
+      "args": ["tsx", "/tmp/heroui-mcp/src/index.ts"],
+      "cwd": "/tmp/heroui-mcp",
+      "env": {
+        "BRANCH": "main"
+      },
+      "timeout": 60000
+    },
+    "heroui-native": {
+      "command": "npx",
+      "args": ["@heroui/native-mcp"],
+      "timeout": 30000
+    },
+    "shadcn-ui": {
+      "command": "npx",
+      "args": ["@jpisnice/shadcn-ui-mcp-server"],
+      "timeout": 30000
+    },
+    "assistant-ui-docs": {
+      "command": "npx",
+      "args": ["@assistant-ui/mcp-docs-server"],
+      "timeout": 30000
+    }
+  }
+}

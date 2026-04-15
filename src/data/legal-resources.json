@@ -1,0 +1,56 @@
+[
+  {
+    "name": "CourtListener",
+    "category": "case-law",
+    "jurisdiction": "United States",
+    "access": "open",
+    "apiAvailable": true,
+    "url": "https://www.courtlistener.com/",
+    "notes": "Open legal opinion and docket platform with a practical API surface for U.S. case law integration."
+  },
+  {
+    "name": "Caselaw Access Project",
+    "category": "case-law",
+    "jurisdiction": "United States",
+    "access": "mixed",
+    "apiAvailable": true,
+    "url": "https://case.law/",
+    "notes": "Large historical U.S. case law corpus useful for retrieval, citation grounding, and archival coverage."
+  },
+  {
+    "name": "EUR-Lex",
+    "category": "legislation",
+    "jurisdiction": "European Union",
+    "access": "open",
+    "apiAvailable": true,
+    "url": "https://eur-lex.europa.eu/",
+    "notes": "Primary source for EU law and legislative documents with structured metadata and multilingual coverage."
+  },
+  {
+    "name": "The Legal Pile",
+    "category": "dataset",
+    "jurisdiction": "Multi-jurisdiction",
+    "access": "open",
+    "apiAvailable": false,
+    "url": "https://huggingface.co/datasets/pile-of-law/pile-of-law",
+    "notes": "Training and retrieval-oriented legal text corpus that is useful for experiments, not direct live authority."
+  },
+  {
+    "name": "BEIR Legal / LeCaRD-style Benchmarks",
+    "category": "benchmark",
+    "jurisdiction": "Multi-jurisdiction",
+    "access": "open",
+    "apiAvailable": false,
+    "url": "https://github.com/CSHaitao/Awesome-LegalAI-Resources",
+    "notes": "Benchmark-style resources for evaluating retrieval quality rather than serving as primary legal sources."
+  },
+  {
+    "name": "Westlaw",
+    "category": "research-platform",
+    "jurisdiction": "Multi-jurisdiction",
+    "access": "commercial",
+    "apiAvailable": false,
+    "url": "https://legal.thomsonreuters.com/en/westlaw",
+    "notes": "Commercial legal research platform that may inform user workflows but is not a practical public integration baseline."
+  }
+]

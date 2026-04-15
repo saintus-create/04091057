@@ -1,4 +1,5 @@
 'use client';
+import { Button, Input, cn } from '@heroui/react';
 import {
   type ComponentProps,
   createContext,
@@ -12,8 +13,6 @@ import {
   useState,
 } from 'react';
 import { Loader2, MessageCircleIcon, RefreshCw, SearchIcon, Send, X } from 'lucide-react';
-import { cn } from '../../lib/cn';
-import { buttonVariants } from '../ui/button';
 import { useChat, type UseChatHelpers } from '@ai-sdk/react';
 import { DefaultChatTransport, type Tool, type UIToolInvocation } from 'ai';
 import { Markdown } from '../markdown';
@@ -32,32 +31,27 @@ export function AISearchPanelHeader({ className, ...props }: ComponentProps<'div
   return (
     <div
       className={cn(
-        'sticky top-0 flex items-start gap-2 border rounded-xl bg-fd-secondary text-fd-secondary-foreground shadow-sm',
+        'sticky top-0 flex items-start gap-2 border rounded-xl bg-default text-default-foreground shadow-sm',
         className,
       )}
       {...props}
     >
       <div className="px-3 py-2 flex-1">
         <p className="text-sm font-medium mb-2">AI Chat</p>
-        <p className="text-xs text-fd-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           AI can be inaccurate, please verify the answers.
         </p>
       </div>
 
-      <button
-        aria-label="Close"
-        tabIndex={-1}
-        className={cn(
-          buttonVariants({
-            size: 'icon-sm',
-            color: 'ghost',
-            className: 'text-fd-muted-foreground rounded-full',
-          }),
-        )}
-        onClick={() => setOpen(false)}
+      <Button
+        isIconOnly
+        size="sm"
+        variant="ghost"
+        className="text-muted-foreground rounded-full"
+        onPress={() => setOpen(false)}
       >
         <X />
-      </button>
+      </Button>
     </div>
   );
 }
@@ -71,34 +65,24 @@ export function AISearchInputActions() {
   return (
     <>
       {!isLoading && messages.at(-1)?.role === 'assistant' && (
-        <button
-          type="button"
-          className={cn(
-            buttonVariants({
-              color: 'secondary',
-              size: 'sm',
-              className: 'rounded-full gap-1.5',
-            }),
-          )}
-          onClick={() => regenerate()}
+        <Button
+          size="sm"
+          variant="secondary"
+          className="rounded-full gap-1.5"
+          onPress={() => regenerate()}
         >
           <RefreshCw className="size-4" />
           Retry
-        </button>
+        </Button>
       )}
-      <button
-        type="button"
-        className={cn(
-          buttonVariants({
-            color: 'secondary',
-            size: 'sm',
-            className: 'rounded-full',
-          }),
-        )}
-        onClick={() => setMessages([])}
+      <Button
+        size="sm"
+        variant="secondary"
+        className="rounded-full"
+        onPress={() => setMessages([])}
       >
         Clear Chat
-      </button>
+      </Button>
     </>
   );
 }
@@ -138,7 +122,7 @@ export function AISearchInput(props: ComponentProps<'form'>) {
 
   return (
     <form {...props} className={cn('flex items-start pe-2', props.className)} onSubmit={onStart}>
-      <Input
+      <ChatInput
         value={input}
         placeholder={isLoading ? 'AI is answering...' : 'Ask a question'}
         autoFocus
@@ -155,34 +139,23 @@ export function AISearchInput(props: ComponentProps<'form'>) {
         }}
       />
       {isLoading ? (
-        <button
-          key="bn"
+        <Button
           type="button"
-          className={cn(
-            buttonVariants({
-              color: 'secondary',
-              className: 'transition-all rounded-full mt-2 gap-2',
-            }),
-          )}
-          onClick={stop}
+          variant="secondary"
+          className="transition-all rounded-full mt-2 gap-2"
+          onPress={stop}
         >
-          <Loader2 className="size-4 animate-spin text-fd-muted-foreground" />
+          <Loader2 className="size-4 animate-spin text-muted-foreground" />
           Abort Answer
-        </button>
+        </Button>
       ) : (
-        <button
-          key="bn"
+        <Button
           type="submit"
-          className={cn(
-            buttonVariants({
-              color: 'primary',
-              className: 'transition-all rounded-full mt-2',
-            }),
-          )}
-          disabled={input.length === 0}
+          className="transition-all rounded-full mt-2"
+          isDisabled={input.length === 0}
         >
           <Send className="size-4" />
-        </button>
+        </Button>
       )}
     </form>
   );
@@ -221,14 +194,14 @@ function List(props: Omit<ComponentProps<'div'>, 'dir'>) {
     <div
       ref={containerRef}
       {...props}
-      className={cn('fd-scroll-container overflow-y-auto min-w-0 flex flex-col', props.className)}
+      className={cn('overflow-y-auto min-w-0 flex flex-col', props.className)}
     >
       {props.children}
     </div>
   );
 }
 
-function Input(props: ComponentProps<'textarea'>) {
+function ChatInput(props: ComponentProps<'textarea'>) {
   const ref = useRef<HTMLDivElement>(null);
   const shared = cn('col-start-1 row-start-1', props.className);
 
@@ -238,7 +211,7 @@ function Input(props: ComponentProps<'textarea'>) {
         id="nd-ai-input"
         {...props}
         className={cn(
-          'resize-none bg-transparent placeholder:text-fd-muted-foreground focus-visible:outline-none',
+          'resize-none bg-transparent placeholder:text-muted-foreground focus-visible:outline-none',
           shared,
         )}
       />
@@ -277,8 +250,8 @@ function Message({ message, ...props }: { message: ChatUIMessage } & ComponentPr
     <div onClick={(e) => e.stopPropagation()} {...props}>
       <p
         className={cn(
-          'mb-1 text-sm font-medium text-fd-muted-foreground',
-          message.role === 'assistant' && 'text-fd-primary',
+          'mb-1 text-sm font-medium text-muted-foreground',
+          message.role === 'assistant' && 'text-primary',
         )}
       >
         {roleName[message.role] ?? 'unknown'}
@@ -291,11 +264,11 @@ function Message({ message, ...props }: { message: ChatUIMessage } & ComponentPr
         return (
           <div
             key={call.toolCallId}
-            className="flex flex-row gap-2 items-center mt-3 rounded-lg border bg-fd-secondary text-fd-muted-foreground text-xs p-2"
+            className="flex flex-row gap-2 items-center mt-3 rounded-lg border bg-default text-muted-foreground text-xs p-2"
           >
             <SearchIcon className="size-4" />
             {call.state === 'output-error' || call.state === 'output-denied' ? (
-              <p className="text-fd-error">{call.errorText ?? 'Failed to search'}</p>
+              <p className="text-danger">{call.errorText ?? 'Failed to search'}</p>
             ) : (
               <p>{!call.output ? 'Searching…' : `${call.output.length} search results`}</p>
             )}
@@ -373,14 +346,14 @@ export function AISearchPanel() {
       <Presence present={open}>
         <div
           data-state={open ? 'open' : 'closed'}
-          className="fixed inset-0 z-30 backdrop-blur-xs bg-fd-overlay data-[state=open]:animate-fd-fade-in data-[state=closed]:animate-fd-fade-out lg:hidden"
+          className="fixed inset-0 z-30 backdrop-blur-xs bg-overlay data-[state=open]:animate-fd-fade-in data-[state=closed]:animate-fd-fade-out lg:hidden"
           onClick={() => setOpen(false)}
         />
       </Presence>
       <Presence present={open}>
         <div
           className={cn(
-            'overflow-hidden z-30 bg-fd-card text-fd-card-foreground [--ai-chat-width:400px] 2xl:[--ai-chat-width:460px]',
+            'overflow-hidden z-30 bg-default text-default-foreground [--ai-chat-width:400px] 2xl:[--ai-chat-width:460px]',
             'max-lg:fixed max-lg:inset-x-2 max-lg:inset-y-4 max-lg:border max-lg:rounded-2xl max-lg:shadow-xl',
             'lg:sticky lg:top-0 lg:h-dvh lg:border-s lg:ms-auto lg:in-[#nd-docs-layout]:[grid-area:toc] lg:in-[#nd-notebook-layout]:row-span-full lg:in-[#nd-notebook-layout]:col-start-5',
             open
@@ -391,7 +364,7 @@ export function AISearchPanel() {
           <div className="flex flex-col size-full p-2 lg:p-3 lg:w-(--ai-chat-width)">
             <AISearchPanelHeader />
             <AISearchPanelList className="flex-1" />
-            <div className="rounded-xl border bg-fd-secondary text-fd-secondary-foreground shadow-sm has-focus-visible:shadow-md">
+            <div className="rounded-xl border bg-default text-default-foreground shadow-sm has-focus-visible:shadow-md">
               <AISearchInput />
               <div className="flex items-center gap-1.5 p-1 empty:hidden">
                 <AISearchInputActions />
@@ -419,15 +392,15 @@ export function AISearchPanelList({ className, style, ...props }: ComponentProps
       {...props}
     >
       {messages.length === 0 ? (
-        <div className="text-sm text-fd-muted-foreground/80 size-full flex flex-col items-center justify-center text-center gap-2">
+        <div className="text-sm text-muted-foreground/80 size-full flex flex-col items-center justify-center text-center gap-2">
           <MessageCircleIcon fill="currentColor" stroke="none" />
           <p onClick={(e) => e.stopPropagation()}>Start a new chat below.</p>
         </div>
       ) : (
         <div className="flex flex-col px-3 gap-4">
           {chat.error && (
-            <div className="p-2 bg-fd-secondary text-fd-secondary-foreground border rounded-lg">
-              <p className="text-xs text-fd-muted-foreground mb-1">
+            <div className="p-2 bg-default text-default-foreground border rounded-lg">
+              <p className="text-xs text-muted-foreground mb-1">
                 Request Failed: {chat.error.name}
               </p>
               <p className="text-sm">{chat.error.message}</p>

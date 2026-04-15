@@ -1,0 +1,33 @@
+---
+title: Legal Resources
+description: A first-pass legal resource catalog for datasets, case law, legislation, and research systems.
+---
+
+# Legal Resources
+
+This page establishes the initial legal-resource layer for the app without pretending every source is already operationally integrated.
+
+## Included Resource Types
+
+- Case law sources
+- Legislation sources
+- Datasets for experimentation
+- Retrieval benchmarks
+- Commercial research systems that may affect workflows
+
+## Current Approach
+
+The app currently ships a curated machine-readable resource catalog through `/api/legal-resources`.
+
+That catalog is intentionally conservative:
+
+- It separates primary legal sources from benchmarks and datasets.
+- It records whether an API is realistically available.
+- It distinguishes open, mixed, and commercial access patterns.
+
+## Integration Strategy
+
+1. Start with open sources that have stable identifiers and usable APIs.
+2. Keep benchmark and training corpora out of the “authoritative source” path.
+3. Add jurisdiction-specific ingestion only after we define citation and freshness rules.
+4. Treat commercial systems as workflow context unless licensed integration is explicitly approved.

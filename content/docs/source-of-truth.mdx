@@ -1,0 +1,26 @@
+---
+title: Source of Truth
+description: The canonical product, design, and implementation direction for this workspace.
+---
+
+# Source of Truth
+
+This repository should be treated as the canonical home for product decisions, design rules, and integration notes.
+
+## Product Intent
+
+Build a documentation-first product surface that feels editorial, modern, and trustworthy.
+
+## Operating Rules
+
+- Documentation is a product surface, not a dumping ground.
+- Design decisions should be captured here before they are spread across components.
+- AI features must degrade safely when credentials or upstream providers are unavailable.
+- External providers and MCPs should be attached through explicit configuration, not hidden hardcodes.
+
+## Delivery Priorities
+
+1. Establish the visual and editorial system.
+2. Keep docs searchable and LLM-readable.
+3. Make AI assistant routes safe, observable, and configurable.
+4. Add external tooling only after the core narrative and information architecture are stable.
